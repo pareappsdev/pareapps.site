@@ -66,6 +66,7 @@ On the home page card and on the app's page, replace the "Coming soon…" badge 
 ### PhonePare
 - Its pages use the browns of its app icon: `.app-hero.phonepare` and `.app-card.featured.phonepare` in `site.css`.
 - **Its privacy policy must match the apps.** PhonePare for iPhone and Android link to `https://pareapps.com/phonepare/privacy/` from Settings (`SettingsView.privacyPolicyUrl` on iOS, `PRIVACY_POLICY_URL` in `SettingsScreen.kt` on Android). **Don't move that URL.** It covers Firestore and Storage, App Check, Firebase Analytics (including search terms), YouTube thumbnails, and store and affiliate links. If the apps add an SDK or a permission, update the policy in the same change.
+- **Its terms are at `phonepare/terms/`**, linked from Settings in both apps. YouTube's API rules require the YouTube Terms of Service line there, and the "YouTube API Services" wording and Google Privacy Policy link in the privacy policy. Keep them while the apps show review videos.
 - Its page notes that some store links are affiliate links. Keep that while the apps use affiliate links.
 - Screenshots are from the iPhone 18 Pro simulator against the production data, with the status bar set to 9:41 (`xcrun simctl status_bar … override`). Don't use shots that show YouTube thumbnails: they're other creators' images.
 
