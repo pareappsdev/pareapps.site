@@ -48,7 +48,7 @@ On the home page card and on the app's page, replace the "Coming soon…" badge 
 - `myday/index.html` has a comment marking the spot, and its closing section ("coming soon") needs the button too.
 - Current status:
   - **My Day:** on Google Play (`com.pareapps.myday`) since November 2026, linked from the home card, the hero, the Android section and the closing section; coming soon to the App Store.
-  - **PhonePare:** coming soon to both the App Store and Google Play; added to the site on 2026-11-25. Its page, the home card and the closing section need store buttons at launch (`phonepare/index.html` has a comment marking the spot).
+  - **PhonePare:** on Google Play and the App Store (2026-12-30, `https://apps.apple.com/us/app/phonepare/id6851180126`). Its page has both store buttons in the hero and the closing section.
   - **WeatherPare and SavePare** were taken off the site on 2026-10-17 (they are off the App Store). Their pages are in git history if they come back.
 
 ### Adding a new app
