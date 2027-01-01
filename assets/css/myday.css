@@ -1,0 +1,125 @@
+/* My Day's page: one day, morning to night, with the hour bar Peary lives on. */
+.myday { padding-bottom: 0; }
+.myday h1, .myday h2 { text-wrap: balance; }
+.myday .site-header { background: rgba(255,255,255,.78); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.art { justify-self: center; width: 100%; display: flex; flex-direction: column; align-items: center; }
+.myday .phone { max-width: 300px; }
+.myday .btn.ghost { background: rgba(255,255,255,.55); }
+
+.hero { background: linear-gradient(#DCEBF8, #F1F6E4); overflow: clip; }
+.hero .split { padding: 72px 0 0; min-height: min(760px, calc(100vh - 60px)); }
+.hero .words { padding-bottom: 96px; }
+.hero .art { align-self: end; max-height: 600px; margin-top: 70px; }
+.hero .icon { border-radius: 19px; box-shadow: 0 8px 22px rgba(40,60,20,.18); }
+.hello { margin-top: 26px; font-size: 18px; font-weight: 600; color: var(--red); }
+.hero h1 { font-size: clamp(56px, 9vw, 104px); font-weight: 800; letter-spacing: -.045em; line-height: 1; margin-top: 10px; }
+.hero .icon + .hello[hidden] + h1 { margin-top: 24px; }
+.tagline { font-size: clamp(19px, 2.2vw, 23px); color: #454A3D; margin-top: 18px; max-width: 30ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hint { margin-top: 22px; font-size: 15px; color: #5A6150; }
+html:not(.js) .hint, .no-peary .hint { display: none; }
+
+/* Each hour: its sky, and the app's line for the time it is. */
+.hour { position: relative; padding: 92px 0 120px; scroll-margin-top: 60px; overflow: clip; }
+.hour h2 { font-size: clamp(34px, 4.8vw, 56px); font-weight: 800; letter-spacing: -.025em; line-height: 1.06; }
+.hour .words p { font-size: 19px; color: #474C40; margin-top: 20px; max-width: 42ch; }
+.hour .words p.small { font-size: 15px; color: #5F6557; }
+.now { position: absolute; left: 0; right: 0; top: 40px; height: 2px; background: rgba(217,96,74,.45); }
+.now span { position: absolute; left: max(20px, calc(50% - var(--max) / 2)); top: -14px; background: #C94F39; color: #fff; font-size: 15px; font-weight: 700; line-height: 30px; padding: 0 13px; border-radius: 9px; }
+.js .now { transform: scaleX(0); transform-origin: 0 50%; transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.js .in > .now { transform: none; }
+.hour:nth-of-type(odd) .words { order: 2; }
+.dawn { background: linear-gradient(#F1F6E4, #FFF9EC); }
+.morning { background: linear-gradient(#FFF9EC, #fff); }
+.noon { background: #fff; }
+.dusk { background: linear-gradient(#fff, #FFEBDA); }
+.evening { background: linear-gradient(#FFEBDA, #F2C9B8 55%, #8C7792 88%, #3C4460); }
+.night { background: linear-gradient(#3C4460, #171D30 35%); color: #fff; }
+.night .words p { color: rgba(255,255,255,.8); }
+.night::before { content: ""; position: absolute; inset: 60px 0 0; opacity: .7; pointer-events: none;
+  background-image: radial-gradient(1.5px 1.5px at 40px 60px, #fff, transparent), radial-gradient(1px 1px at 160px 180px, #fff, transparent), radial-gradient(1.5px 1.5px at 260px 90px, #FFE9A8, transparent), radial-gradient(1px 1px at 330px 260px, #fff, transparent), radial-gradient(1px 1px at 90px 290px, #fff, transparent);
+  background-size: 380px 320px; }
+.night .split { position: relative; grid-template-columns: .85fr 1.15fr; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; width: 100%; max-width: 560px; }
+.pair .phone:last-child { margin-top: 56px; }
+.js .reveal { opacity: 0; transform: translateY(34px); transition: opacity .7s, transform .9s cubic-bezier(.2,.7,.2,1); }
+.js .in .reveal, .js .reveal.in { opacity: 1; transform: none; }
+.js .in .reveal + .reveal { transition-delay: .12s; }
+
+/* The weather he dresses for. */
+.sky { position: relative; width: 100%; max-width: 460px; height: 400px; border-radius: 32px; overflow: hidden; background: linear-gradient(#7CC4F0, #D8F0FA); box-shadow: 0 24px 60px rgba(40,60,20,.16); transition: background-color .5s; }
+.sky[data-sky="hot"] { background: linear-gradient(#FFB65C, #FFE9B8); }
+.sky[data-sky="rain"] { background: linear-gradient(#64788C, #A9BAC7); }
+.sky[data-sky="cold"] { background: linear-gradient(#9DBBD8, #E4EEF6); }
+.sky[data-sky="snow"] { background: linear-gradient(#8397B4, #DCE5EF); }
+.sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sky-word { position: absolute; left: 26px; top: 20px; font-size: 34px; letter-spacing: -.02em; color: #1C2A18; }
+.sky[data-sky="rain"] .sky-word, .sky[data-sky="snow"] .sky-word { color: #fff; }
+.sun { position: absolute; right: 44px; top: 40px; width: 82px; height: 82px; border-radius: 50%; background: #FFD23F; box-shadow: 0 0 0 14px rgba(255,210,63,.25), 0 0 0 30px rgba(255,210,63,.14); transition: transform .7s cubic-bezier(.3,1.3,.5,1); }
+.sky[data-sky="hot"] .sun { transform: scale(1.35); }
+.sky[data-sky="rain"] .sun, .sky[data-sky="snow"] .sun { transform: translateY(-190px); }
+.cloud { position: absolute; width: 120px; height: 38px; border-radius: 40px; color: #fff; background: currentColor; opacity: .9; transition: translate .8s, color .5s; animation: drift 9s ease-in-out infinite alternate; }
+.cloud::before { content: ""; position: absolute; left: 24px; top: -24px; width: 54px; height: 54px; border-radius: 50%; background: currentColor; box-shadow: 32px 10px 0 -7px currentColor; }
+.cloud.a { left: 36px; top: 124px; } .cloud.b { right: 30px; top: 168px; scale: .8; animation-delay: -5s; }
+.sky[data-sky="hot"] .cloud { translate: 0 -260px; }
+.sky[data-sky="rain"] .cloud { color: #D5DDE4; }
+@keyframes drift { to { transform: translateX(26px); } }
+.hill { position: absolute; left: -10%; right: -10%; bottom: -60px; height: 130px; border-radius: 50% 50% 0 0 / 40% 40% 0 0; background: #8DBB5A; transition: background .5s; }
+.sky[data-sky="snow"] .hill { background: #fff; } .sky[data-sky="cold"] .hill { background: #A9BF8C; } .sky[data-sky="hot"] .hill { background: #D9C36A; }
+.hill-top { position: absolute; left: 0; right: 0; bottom: 44px; height: 1px; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 22px; }
+.chips button { font: inherit; font-size: 16px; font-weight: 600; min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #fff; color: var(--text); box-shadow: inset 0 0 0 1.5px #DDE3D0; cursor: pointer; }
+.chips button:hover { box-shadow: inset 0 0 0 1.5px var(--brand); }
+.chips button[aria-pressed="true"] { background: var(--brand); color: #fff; box-shadow: none; }
+
+/* Reminders to tick. */
+.todo { width: 100%; max-width: 440px; margin-top: 90px; padding: 28px 28px 18px; border-radius: 28px; background: #F4F6EF; }
+.todo h3 { font-size: 24px; margin-bottom: 8px; }
+.todo label { display: flex; align-items: center; gap: 14px; min-height: 58px; font-size: 19px; cursor: pointer; }
+.todo label + label { border-top: 1px solid #DEE3D3; }
+.todo input { appearance: none; -webkit-appearance: none; flex: none; width: 28px; height: 28px; margin: 0; border-radius: 50%; border: 2px solid #8B937D; cursor: pointer; transition: background .2s, border-color .2s; }
+.todo input:checked { border-color: var(--brand); background: var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 22px no-repeat; }
+.todo span { background: linear-gradient(currentColor, currentColor) 0 54% / 0 1.5px no-repeat; transition: background-size .35s, color .35s; }
+.todo input:checked + span { background-size: 100% 1.5px; color: #666D5A; }
+
+/* The hour bar, after the app's week bar. */
+.day-bar { position: fixed; z-index: 30; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); margin-left: calc(min(560px, 100vw - 24px) / -2); width: min(560px, 100vw - 24px); display: flex; justify-content: space-between; padding: 7px 14px; border-radius: 32px; background: rgba(255,255,255,.82); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); box-shadow: 0 10px 34px rgba(30,45,15,.2), inset 0 0 0 1px rgba(255,255,255,.7); }
+.day-bar a { position: relative; flex: 1; max-width: 48px; height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 24px; font-size: 18px; font-weight: 600; line-height: 1.1; color: var(--text); text-decoration: none; transition: background .25s, color .25s; }
+.day-bar small { font-size: 11px; font-weight: 600; color: #63685B; transition: color .25s; }
+.day-bar a:hover { background: rgba(65,105,43,.1); }
+.day-bar a[aria-current] { background: #C94F39; color: #fff; }
+.day-bar a[aria-current] small { color: #fff; }
+.myday .site-footer { padding-bottom: 190px; }
+
+/* Every device. */
+.myday .ipad-band { margin-top: 0; background: #F4F6EF; }
+.devices { display: grid; grid-template-columns: 1.75fr 1fr .5fr; gap: 32px; align-items: end; padding-top: 50px; }
+.devices figure { margin: 0; } .devices figcaption { text-align: center; color: var(--text-2); font-size: 15px; margin-top: 14px; }
+.devices .tablet { padding: 9px; border-radius: 26px; } .devices .tablet img { border-radius: 18px; }
+.watch { padding: 9px; border-radius: 30%/25%; background: #0B0B0D; box-shadow: 0 14px 34px rgba(20,30,10,.25); } .watch img { width: 100%; height: auto; border-radius: 26%/22%; }
+.ipad-intro h2, .pro-band h2 { letter-spacing: -.035em; font-weight: 800; }
+.dance button { font: inherit; font-weight: 600; min-height: 44px; margin-top: 18px; padding: 0 12px; background: none; border: 0; color: var(--brand); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.no-peary .dance { display: none; }
+
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+.night :focus-visible { outline-color: #fff; }
+
+@media (max-width: 820px) {
+  .split, .night .split { grid-template-columns: 1fr; gap: 44px; }
+  .hour:nth-of-type(odd) .words { order: 0; }
+  .hero .split { padding-top: 44px; text-align: center; }
+  .hero .words { padding-bottom: 0; } .hero .icon { margin: 0 auto; }
+  .tagline { margin-left: auto; margin-right: auto; } .hero .actions { justify-content: center; }
+  .hero .art { max-height: 520px; margin-top: 84px; }
+  .hour { padding: 88px 0 130px; } .hour .words p { font-size: 18px; margin-top: 16px; }
+  .myday .phone { max-width: 262px; } .hour .art { margin-top: 40px; } .todo { margin-top: 40px; }
+  .pair { gap: 12px; } .pair .phone { padding: 5px; border-radius: 25px; } .pair .phone img { border-radius: 20px; }
+  .sky { height: 350px; } .chips { gap: 6px; } .chips button { font-size: 15px; padding: 0 12px; }
+  .devices { grid-template-columns: 1.6fr 1fr; } .d-duo { grid-column: 1 / -1; } .d-watch { max-width: 130px; justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal, .js .now { opacity: 1; transform: none; transition: none; }
+  .cloud { animation: none; }
+}

@@ -8,12 +8,13 @@
   <link rel="canonical" href="https://pareapps.com/">
   <meta property="og:title" content="Pare Apps">
   <meta property="og:description" content="Simple, focused apps for iPhone, iPad and Android.">
-  <meta property="og:image" content="https://pareapps.com/assets/img/myday/ipad/three-views.jpg">
+  <meta property="og:image" content="https://pareapps.com/assets/img/myday/ipad/split.jpg">
   <meta property="og:url" content="https://pareapps.com/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/peary.css">
 </head>
-<body>
+<body class="home">
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/">Pare Apps</a>
@@ -32,21 +33,21 @@
     </section>
 
     <section class="wrap app-grid" aria-label="Apps">
-      <a class="app-card featured" href="/myday/">
+      <a class="app-card featured" data-perch data-inset="30" href="/myday/">
         <img class="icon" src="/assets/img/myday/app-icon.png" alt="My Day app icon">
-        <span class="badge on-dark">On Google Play · coming soon to the App Store</span>
+        <span class="badge on-dark">On the App Store and Google Play</span>
         <h2>My Day</h2>
         <p>Your calendar, reminders, workouts, health and photos — together on one timeline, on iPhone, iPad and Android.</p>
         <span class="more">Learn more →</span>
       </a>
-      <a class="app-card featured phonepare" href="/phonepare/">
+      <a class="app-card featured phonepare" data-perch data-inset="30" href="/phonepare/">
         <img class="icon" src="/assets/img/phonepare/app-icon.png" alt="PhonePare app icon">
         <span class="badge on-dark">On the App Store and Google Play</span>
         <h2>PhonePare</h2>
         <p>The latest phones, side by side — specs, launch prices, photos and reviews, on iPhone and Android.</p>
         <span class="more">Learn more →</span>
       </a>
-      <div class="app-card soon">
+      <div class="app-card soon" data-perch data-inset="30">
         <span class="tile-icon soon" aria-hidden="true">✦</span>
         <span class="badge">On the way</span>
         <h2>More coming soon</h2>
@@ -63,8 +64,11 @@
         <a href="/phonepare/">PhonePare</a>
         <a href="/support/">Support</a>
         <a href="/privacy/">Privacy Policy</a>
+        <button type="button" data-peary-toggle hidden>Hide Peary</button>
       </nav>
     </div>
   </footer>
+  <script src="/assets/js/peary-art.js" defer></script>
+  <script src="/assets/js/peary.js" defer></script>
 </body>
 </html>

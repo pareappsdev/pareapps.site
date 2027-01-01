@@ -4,7 +4,7 @@ How to work on **pareapps.com**, the Pare Apps website: a home page for every ap
 
 ## Basics
 
-- **Plain HTML and CSS, no build step and no framework.** Every page is a finished `index.html` in its own folder, so `/myday/` is `myday/index.html`.
+- **Plain HTML, CSS and a little JavaScript, no build step and no framework.** Every page is a finished `index.html` in its own folder, so `/myday/` is `myday/index.html`.
 - **Hosting:** GitHub Pages serves the `main` branch of `github.com/pareappsdev/pareapps.site` at the domain root. **Every push to `main` goes live** within a minute or two; there is no staging.
 - **Pushing:** use SSH as `bishopdnate`, a collaborator on the `pareappsdev` repo. The remote is `git@github.com:pareappsdev/pareapps.site.git`.
 
@@ -28,6 +28,8 @@ How to work on **pareapps.com**, the Pare Apps website: a home page for every ap
 | `home/`, `my-day/`, `privacy-policy/`, `phonepare-privacy/` | Redirect pages for old or short links (GitHub Pages ignores `_redirects` files) |
 | `404.html` | Not-found page |
 | `assets/css/site.css` | Every page's styles: colours, phone frames and section layouts |
+| `assets/css/peary.css`, `assets/js/peary.js`, `assets/js/peary-art.js` | Peary, the pear who walks about the home page, My Day's page and the not-found page |
+| `assets/css/myday.css`, `assets/js/myday.js` | My Day's page: the hours of the day, the hour bar, the weather and the reminders to tick |
 | `assets/img/` | Icons and screenshots, one folder per app (`assets/img/myday/`, `assets/img/phonepare/`) |
 | `sitemap.xml`, `robots.txt` | For search engines |
 | `CNAME` | The custom domain. **Don't delete it**, or GitHub drops pareapps.com |
@@ -44,10 +46,9 @@ On the home page card and on the app's page, replace the "Coming soon…" badge 
 ```html
 <a class="btn light" href="https://apps.apple.com/…">Download on the App Store</a>
 ```
-- Use `btn light` on the purple hero, and `btn` on white.
-- `myday/index.html` has a comment marking the spot, and its closing section ("coming soon") needs the button too.
+- Use `btn light` on a dark hero, and `btn` on a light one.
 - Current status:
-  - **My Day:** on Google Play (`com.pareapps.myday`) since November 2026, linked from the home card, the hero, the Android section and the closing section; coming soon to the App Store.
+  - **My Day:** on Google Play (`com.pareapps.myday`) since November 2026 and the App Store since 2026-12-30 (`https://apps.apple.com/us/app/my-day-plan-live-remember/id6851283051`). Both buttons are in the hero and the closing section.
   - **PhonePare:** on Google Play and the App Store (2026-12-30, `https://apps.apple.com/us/app/phonepare/id6851180126`). Its page has both store buttons in the hero and the closing section.
   - **WeatherPare and SavePare** were taken off the site on 2026-10-17 (they are off the App Store). Their pages are in git history if they come back.
 
@@ -70,8 +71,14 @@ On the home page card and on the app's page, replace the "Coming soon…" badge 
 - Its page notes that some store links are affiliate links. Keep that while the apps use affiliate links.
 - Screenshots are from the iPhone 18 Pro simulator against the production data, with the status bar set to 9:41 (`xcrun simctl status_bar … override`). Don't use shots that show YouTube thumbnails: they're other creators' images.
 
+### Peary
+- Peary is My Day's character. He isn't the company's logo, and he stays off PhonePare's page.
+- **He stands on any element with `data-perch`**, or the bottom of the window. `data-perch="home"` is where he goes back to, `data-perch="stage"` is one he only goes to when sent, and `data-inset` keeps him off rounded corners. Everything he does is in `peary.js`; pages call `window.Peary` (`say`, `go`, `wear`, `perform`, `dance`).
+- `peary-art.js` is exported from the iOS app's own drawing (`PearView.swift`, `PearChores.swift`). Change him there, not here.
+- Pages have to read the same without him: he can be hidden from the footer, and with Reduce Motion on he stands still.
+
 ### Screenshots
-- **My Day's** screenshots are real, taken from the iOS Simulator in demo mode. iPhone shots are in `assets/img/myday/iphone/` (786px wide), iPad shots in `assets/img/myday/ipad/` (1600px wide), all JPEG at quality 85.
+- **My Day's** screenshots are real, taken from the iOS Simulator in demo mode, the same ones as its App Store page (`Marketing/pareapps-myday/appstore/raw` in the iOS repo). iPhone shots are in `assets/img/myday/iphone/` (786px wide), with `ipad/`, `duo/` and `watch/` beside it, all JPEG at quality 82 but the watch.
 - How to retake them is in the iOS repo: `Marketing/pareapps-myday/sim/README.md` (a showcase day for demo mode, photos dated to that day, and favourites seeded into the app group).
 
 ## Checking before a push

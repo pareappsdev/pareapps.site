@@ -1,10 +1,10 @@
 /* Pare Apps — shared styles for every page. */
 
 :root {
-  --purple: #3B2D47;
-  --purple-soft: #5A4670;
-  --purple-tint: #F1EDF5;
-  --red: #D95946;
+  --brand: #41692B;
+  --brand-soft: #5E8A42;
+  --brand-tint: #EEF4E2;
+  --red: #C94F39;
   --gold: #FFCC00;
   --bg: #FFFFFF;
   --surface: #F5F5F7;
@@ -27,7 +27,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; display: block; }
-a { color: var(--purple); }
+a { color: var(--brand); }
 h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0; }
 p { margin: 0; }
 
@@ -45,22 +45,22 @@ p { margin: 0; }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: -0.02em; font-size: 19px; color: var(--text); text-decoration: none; }
 .nav { display: flex; gap: 22px; font-size: 15px; }
 .nav a { color: var(--text-2); text-decoration: none; }
-.nav a:hover, .nav a[aria-current="page"] { color: var(--purple); }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--brand); }
 @media (max-width: 560px) { .nav { gap: 14px; font-size: 14px; } }
 
 /* ── Buttons and badges ─────────────────────────────────────────────────── */
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 13px 22px; border-radius: 14px;
-  background: var(--purple); color: #fff; font-weight: 600; text-decoration: none;
+  background: var(--brand); color: #fff; font-weight: 600; text-decoration: none;
 }
-.btn.light { background: #fff; color: var(--purple); }
-.btn.ghost { background: transparent; color: var(--purple); box-shadow: inset 0 0 0 1.5px var(--purple); }
+.btn.light { background: #fff; color: var(--brand); }
+.btn.ghost { background: transparent; color: var(--brand); box-shadow: inset 0 0 0 1.5px var(--brand); }
 .badge {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 7px 14px; border-radius: 999px;
   font-size: 14px; font-weight: 600;
-  background: var(--purple-tint); color: var(--purple);
+  background: var(--brand-tint); color: var(--brand);
 }
 .badge.on-dark { background: rgba(255,255,255,0.14); color: #fff; }
 .pro { background: var(--gold); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 8px; }
@@ -85,24 +85,25 @@ p { margin: 0; }
   color: var(--text); text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
 }
 .app-card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(0,0,0,0.08); }
-.app-card.featured { background: linear-gradient(160deg, #5A4670, #3B2D47 55%, #241B2C); color: #fff; }
+.app-card.featured { background: linear-gradient(160deg, #5E8A42, #41692B 55%, #2A4719); color: #fff; }
+.app-card .icon + .badge { margin-top: 2px; }
 .app-card .badge { align-self: flex-start; }
 .app-card .icon { width: 72px; height: 72px; border-radius: 16px; box-shadow: 0 6px 16px rgba(0,0,0,0.15); }
 .app-card h2 { font-size: 26px; }
 .app-card p { color: var(--text-2); }
 .app-card.featured p { color: rgba(255,255,255,0.78); }
-.app-card .more { margin-top: auto; font-weight: 600; color: var(--purple); }
+.app-card .more { margin-top: auto; font-weight: 600; color: var(--brand); }
 .app-card.featured .more { color: #fff; }
 
 /* The "more coming soon" card: no link, a plain star tile. */
 .app-card.soon { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); }
 .app-card.soon:hover { transform: none; box-shadow: inset 0 0 0 1.5px var(--line); }
 .tile-icon { width: 72px; height: 72px; border-radius: 16px; display: flex; align-items: center; justify-content: center; }
-.tile-icon.soon { background: var(--purple-tint); color: var(--purple-soft); font-size: 30px; }
+.tile-icon.soon { background: var(--brand-tint); color: var(--brand-soft); font-size: 30px; }
 
 /* ── App pages ──────────────────────────────────────────────────────────── */
 .app-hero {
-  background: radial-gradient(circle at 15% 10%, #5A4670 0%, #3B2D47 45%, #22192B 100%);
+  background: radial-gradient(circle at 15% 10%, #5E8A42 0%, #41692B 45%, #2A4719 100%);
   color: #fff;
 }
 .app-hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding: 72px 0 0; }
@@ -120,7 +121,7 @@ p { margin: 0; }
   .app-hero .shot { margin-bottom: -160px; }
   .app-hero .shot .phone { max-width: 270px; }
 }
-/* PhonePare's pages take the browns of its app icon instead of the purple. */
+/* PhonePare's pages take the browns of its app icon instead of the green. */
 .app-hero.phonepare { background: radial-gradient(circle at 15% 10%, #8C6A3A 0%, #5C3A22 45%, #2E1A12 100%); }
 .app-card.featured.phonepare { background: linear-gradient(160deg, #8C6A3A, #5C3A22 55%, #2E1A12); }
 .after-hero { padding-top: 150px; }
@@ -180,7 +181,7 @@ p { margin: 0; }
   .phone-row .phone { max-width: 260px; }
 }
 
-.pro-band { background: var(--purple); color: #fff; border-radius: 28px; padding: 56px; margin: 48px 0; display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; }
+.pro-band { background: var(--brand); color: #fff; border-radius: 28px; padding: 56px; margin: 48px 0; display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; }
 .pro-band h2 { font-size: clamp(32px, 4.5vw, 46px); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .pro-band p { color: rgba(255,255,255,0.78); margin-top: 14px; font-size: 18px; }
 .pro-band ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
@@ -216,4 +217,13 @@ p { margin: 0; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
 .site-footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
 .site-footer a { color: var(--text-2); text-decoration: none; }
-.site-footer a:hover { color: var(--purple); }
+.site-footer a:hover { color: var(--brand); }
+.site-footer button { font: inherit; color: var(--text-2); background: none; border: 0; padding: 0; cursor: pointer; }
+.site-footer button:hover { color: var(--brand); }
+
+/* ── Home with Peary on it ──────────────────────────────────────────────── */
+body.home { background: linear-gradient(#DDEBF7, #F4F8E8 420px, #fff 900px) no-repeat; display: flex; flex-direction: column; min-height: 100vh; }
+.home main { flex: 1; }
+.home .app-grid { padding-top: 110px; }
+.home .home-hero { padding-bottom: 24px; }
+.home .site-footer { padding-bottom: 130px; }
