@@ -76,3 +76,12 @@
 
 @media (prefers-reduced-motion: reduce) { .peary *, .peary-bubble { animation: none !important; transition: none !important; } }
 @media print { .peary, .peary-bubble { display: none; } }
+
+/* Dark, as in the app: his greens a little softer, and his legs light, since
+   nothing is behind them. Not on the weather's hill, which is always daytime. */
+@media (prefers-color-scheme: dark) {
+  .peary path[fill="#C5D65B"] { fill: #B7C94F; }
+  .peary path[fill="#6FAE4A"] { fill: #64A042; }
+  .peary:not(.daytime) .leg > path[fill="none"], .peary:not(.daytime).do-exercise .props path[fill="none"] { stroke: #E9EBDD; }
+  .peary-bubble { color: #F1F3EC; background: rgba(50,54,44,.95); box-shadow: 0 6px 22px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.1); }
+}

@@ -183,6 +183,8 @@
   }
   function place() {
     if (!bubble.classList.contains('on')) return;
+    // Nothing said from off the top of the window.
+    if (y < 60 && mode !== 'held') { bubble.style.transform = 'translate(0,-200px)'; return; }
     const w = bubble.offsetWidth, h = bubble.offsetHeight, head = y - (outfit === 'rain' ? 88 : 64) * size;
     const left = clamp(x - w / 2, 10, innerWidth - w - 10);
     bubble.style.transform = `translate(${left}px,${Math.max(66, head - h - 8)}px)`;
@@ -313,6 +315,7 @@
     if (!running) return;
     const dt = Math.min(0.06, (time - last) / 1000 || 0); last = time;
     step(dt); look(dt, time); idle(time);
+    el.classList.toggle('daytime', on.dataset.perch === 'stage' && mode !== 'held' && mode !== 'fall');
     el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
     place();
     requestAnimationFrame(frame);

@@ -77,6 +77,9 @@ On the home page card and on the app's page, replace the "Coming soon…" badge 
 - `peary-art.js` is exported from the iOS app's own drawing (`PearView.swift`, `PearChores.swift`). Change him there, not here.
 - Pages have to read the same without him: he can be hidden from the footer, and with Reduce Motion on he stands still.
 
+### Light and dark
+- Every page has both, from `prefers-color-scheme`, with the colours as variables at the top of `site.css`. **New pages need `<meta name="color-scheme" content="light dark">`**: without it Safari makes its own dark version and inverts Peary.
+
 ### Screenshots
 - **My Day's** screenshots are real, taken from the iOS Simulator in demo mode, the same ones as its App Store page (`Marketing/pareapps-myday/appstore/raw` in the iOS repo). iPhone shots are in `assets/img/myday/iphone/` (786px wide), with `ipad/`, `duo/` and `watch/` beside it, all JPEG at quality 82 but the watch.
 - How to retake them is in the iOS repo: `Marketing/pareapps-myday/sim/README.md` (a showcase day for demo mode, photos dated to that day, and favourites seeded into the app group).
